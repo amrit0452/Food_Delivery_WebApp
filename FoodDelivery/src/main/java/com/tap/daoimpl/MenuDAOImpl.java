@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.tap.dao.MenuDAO;
-import com.tap.model.Menu;
-import com.tap.model.Menu;
+import com.tap.model.Menu1;
+import com.tap.model.Menu1;
 import com.tap.util.DBConnection;
 
 public class MenuDAOImpl implements MenuDAO {
@@ -17,19 +17,19 @@ public class MenuDAOImpl implements MenuDAO {
 
 
 	@Override
-	public int addRestaurant(Menu menu) {
+	public int addRestaurant(Menu1 menu) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
 	@Override
-	public Menu getRestaurant(int restaurantID) {
+	public Menu1 getRestaurant(int restaurantID) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public void updateRestaurant(Menu restaurant) {
+	public void updateRestaurant(Menu1 restaurant) {
 		// TODO Auto-generated method stub
 		
 	}
@@ -42,8 +42,8 @@ public class MenuDAOImpl implements MenuDAO {
 	
 
 	@Override
-	public List<Menu> getAllMenu(int restaurantId) {
-		List<Menu> listOfMenu = new ArrayList<Menu>();
+	public List<Menu1> getAllMenu(int restaurantId) {
+		List<Menu1> listOfMenu = new ArrayList<Menu1>();
 
 		try(Connection connection = DBConnection.getConnection();
 				PreparedStatement pstmt = connection.prepareStatement(GET_ALL_MENU);) {
@@ -54,7 +54,7 @@ public class MenuDAOImpl implements MenuDAO {
 			
 
 			while(res.next()) {
-
+				int menuid = res.getInt("menuid");
 				int restaurantid = res.getInt("restaurantid");
 				String itemname = res.getString("itemname");
 				String description = res.getString("description");
@@ -63,7 +63,7 @@ public class MenuDAOImpl implements MenuDAO {
 				String imageURL = res.getString("imageURL");
 				
 				
-				Menu restaurant = new Menu(restaurantid, itemname, description,price, rating, imageURL);
+				Menu1 restaurant = new Menu1(menuid, restaurantid, itemname, description,price, rating, imageURL);
 				listOfMenu.add(restaurant);
 			}			
 		} catch (SQLException e) {
@@ -74,15 +74,16 @@ public class MenuDAOImpl implements MenuDAO {
 	}
 
 	@Override
-	public Menu getMenuById(int menuId) {
+	public Menu1 getMenuById(int menuId) {
 		String sql = "SELECT * FROM Menu WHERE menuid = ?";
-		Menu menu = null;
+		Menu1 menu = null;
 		try(Connection connection = DBConnection.getConnection(); PreparedStatement stmt = connection.prepareStatement(sql)){
 			stmt.setInt(1, menuId);
 			
 			ResultSet res= stmt.executeQuery();
 			
 			while(res.next()) {
+				int menuid = res.getInt("menuid");
 				int restaurantid = res.getInt("restaurantid");
 				String itemname = res.getString("itemname");
 				String description = res.getString("description");
@@ -91,7 +92,7 @@ public class MenuDAOImpl implements MenuDAO {
 				String imageURL = res.getString("imageURL");
 				
 				
-				menu = new Menu(restaurantid, itemname, description,price, rating, imageURL);
+				menu = new Menu1(menuid,restaurantid, itemname, description,price, rating, imageURL);
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();

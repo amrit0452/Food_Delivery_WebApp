@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
     
- <%@ page import="java.util.List, com.tap.model.Menu" %>
+ <%@ page import="java.util.List,com.tap.model.Menu1" %>
  
  
 <!DOCTYPE html>
@@ -200,10 +200,10 @@ body{
 <!-- MENU LIST -->
 <section class="menu-list">
 <%
-	List<Menu> allMenuByRestaurant = (List<Menu>)request.getAttribute("allMenuByRestaurant");
+List<Menu1> allMenuByRestaurant = (List<Menu1>)request.getAttribute("allMenuByRestaurant");
 
-	for(Menu menu: allMenuByRestaurant) {
-		%>
+	for(Menu1 menu: allMenuByRestaurant) {
+%>
 		<div class="menu-item">
 		<img src="<%= menu.getImageURL() %>">
 		<div class="menu-content">
@@ -218,9 +218,9 @@ body{
 		        <span class="price">₹ <%= menu.getPrice() %></span>
 		        
 		        <form action="cart" >
-		        	<input type="hidden" name="itemid" value="<%= menu.getMenuid() %>"> 
-		        	<input type="hidden" name="restaurantID" value="<%= menu.getRestaurantid()%>"> 
-		        	<input type="hidden" name="quantity" value="1"> 
+		        	<input type="number" name="itemid" value="<%= menu.getMenuid() %>"> 
+		        	<input type="number" name="restaurantID" value="<%= menu.getRestaurantid()%>"> 
+		        	<input type="number" name="quantity" value="1"> 
 		        	<input type="hidden" name="action" value="add"> 
 		        <button type="submit"  class="add-btn">Add to Cart</button>
 		        </form>

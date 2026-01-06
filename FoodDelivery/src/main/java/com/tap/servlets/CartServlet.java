@@ -5,7 +5,7 @@ import java.io.IOException;
 import com.tap.daoimpl.MenuDAOImpl;
 import com.tap.model.Cart;
 import com.tap.model.CartItem;
-import com.tap.model.Menu;
+import com.tap.model.Menu1;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -45,8 +45,11 @@ public class CartServlet extends HttpServlet {
 			addItemToCart(req,cart);
 			
 		} else if (action.equals("update")) {
+			
 			updateItemOfCart(req,cart);
+			
 		} else if(action.equals("delete")) {
+			
 			deleteItemFromCart(req,cart);
 		}
 	}
@@ -55,9 +58,12 @@ public class CartServlet extends HttpServlet {
 		// CartItem.java dekh lena charo variable esliye liye hai 
 		int itemid = Integer.parseInt(req.getParameter("itemid"));
 		int quantity = Integer.parseInt(req.getParameter("quantity"));
+		System.out.println("item id received from req." + itemid);
+		System.out.println("quantity received from req." + quantity);
 		
 		MenuDAOImpl menuDAOImpl = new MenuDAOImpl();
-		Menu menu = menuDAOImpl.getMenuById(itemid); 
+		Menu1 menu = menuDAOImpl.getMenuById(itemid); 
+		
 		String itemname = menu.getName();
 		double price = Double.parseDouble(menu.getPrice());
 		

@@ -175,7 +175,7 @@ body{
     <div class="logo">FoodExpress</div>
     <ul class="nav-links">
         <li><a href="#">Home</a></li>
-        <li><a href="cart.html">Cart</a></li>
+        <li><a href="cart.jsp">Cart</a></li>
         <li><a href="registration.jsp">Login</a></li>
         <li><a href="#">Profile</a></li>
     </ul>

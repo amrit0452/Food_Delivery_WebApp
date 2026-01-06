@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 import com.tap.daoimpl.MenuDAOImpl;
-import com.tap.model.Menu;
+import com.tap.model.Menu1;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -25,9 +25,9 @@ public class MenuServlet extends HttpServlet {
 		System.out.println("menu servlet called ");
 		
 		MenuDAOImpl menuDAOImpl = new MenuDAOImpl();
-		List<Menu> allMenuByRestaurant = menuDAOImpl.getAllMenu(restaurantID);
+		List<Menu1> allMenuByRestaurant = menuDAOImpl.getAllMenu(restaurantID);
 		
-		for(Menu menu: allMenuByRestaurant) {
+		for(Menu1 menu: allMenuByRestaurant) {
 			System.out.println(menu);
 		}
 		

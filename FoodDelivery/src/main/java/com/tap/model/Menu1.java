@@ -1,6 +1,6 @@
 package com.tap.model;
 
-public class Menu {
+public class Menu1 {
 	private int menuid;
 	private int restaurantid;
 	private String name;
@@ -9,13 +9,14 @@ public class Menu {
 	private String rating;
 	private String imageURL;
 	
-	public Menu() {
+	public Menu1() {
 		// TODO Auto-generated constructor stub
 	}
 
-	public Menu(int restaurantid, String name, String description, String price, String rating,
+	public Menu1(int menuid, int restaurantid, String name, String description, String price, String rating,
 			String imageURL) {
 		super();
+		this.menuid = menuid;
 		this.restaurantid = restaurantid;
 		this.name = name;
 		this.description = description;
